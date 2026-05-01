@@ -1,0 +1,66 @@
+datasets_root: F:/research/projects/UniSSL/datasets
+
+datasets:
+
+  isic2019:
+    path: isic2019
+    images:
+      train: ISIC_2019_Training_Input
+      test:  ISIC_2019_Test_Input
+    labels:
+      train_csv:    ISIC_2019_Training_GroundTruth.csv
+      image_col:    image
+      label_cols:   [MEL, NV, BCC, AK, BKL, DF, VASC, SCC, UNK]
+      format:       one_hot
+    counts:
+      train_images: 25333
+      test_images:  8240
+    notes: >
+      9 classes (UNK = unknown/out-of-distribution per challenge).
+      Test set has no labels (challenge withheld). Use train split for all splits.
+
+  derm7pt:
+    path: derm7pt/release_v0
+    images_root: images
+    splits:
+      train: meta/train_indexes.csv
+      val:   meta/valid_indexes.csv
+      test:  meta/test_indexes.csv
+    labels:
+      meta_csv:   meta/meta.csv
+      image_cols: [clinic, derm]   # two modalities per case
+      label_col:  diagnosis
+    num_raw_classes: 20
+    notes: >
+      Seven-point checklist dataset. Diagnosis is fine-grained (20 labels);
+      typically collapsed to 7-point taxonomy or to melanoma/benign binary.
+      Decide target mapping when building splits.
+
+  pad_ufes_20:
+    path: pad_ufes_20
+    images_roots: [imgs_part_1, imgs_part_2, imgs_part_3]
+    metadata_csv: metadata.csv
+    labels:
+      image_col:    img_id
+      label_col:    diagnostic
+      classes:      [ACK, BCC, MEL, NEV, SCC, SEK]
+    num_classes: 6
+    notes: >
+      6 skin-lesion classes. Includes rich patient metadata (age, Fitzpatrick,
+      lesion size, etc.) usable for domain/subgroup analysis.
+
+  dermnet:
+    path: dermnet
+    layout: image_folder
+    num_classes: 23
+    notes: >
+      23 broad dermatological condition categories (clinical photos, many
+      non-lesion diseases). Useful as class-mismatch / open-set unlabeled
+      source for ISIC/PAD-UFES ID setting.
+
+unified_taxonomy:
+  # Canonical class codes used when harmonizing labels across datasets.
+  # Filled in during split-builder development; left empty here so it is
+  # not silently miscoded.
+  id_classes: []
+  mapping: {}

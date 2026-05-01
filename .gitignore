@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Training artefacts
+runs/
+checkpoints/
+downloads/
+*.pth
+*.ckpt
+*.pt
+
+# Datasets
+datasets/
+datasets_eye/
+
+# Generated splits (regenerate with data/build_splits.py)
+data/splits/
+data/splits_eye/
+
+# Logs
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets
+.env
+*.local.yaml
+
+# Test-time inference dumps
+*_clean.npz
+sample_preds.npz
+posthoc.npz
+posthoc_clean.npz
+rel_paths.json
